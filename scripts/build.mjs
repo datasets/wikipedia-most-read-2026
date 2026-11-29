@@ -1,7 +1,10 @@
 // Builds data/*.csv from the archived Wikimedia Pageviews API responses.
 // - data/monthly-top.csv: each edition's monthly top-1000 list, articles only.
 // - data/top-100-2026.csv: per edition, the 100 articles with the most views
-//   summed over the months in which they made the monthly top list.
+//   summed over the months in which they made the monthly top list, with
+//   suspected_automated: OUR screening heuristic (not Wikimedia's), true when the
+//   published desktop_share s <= m/10 or (1-s) <= (1-m)/10, where m is the median
+//   published desktop_share across that edition's 100 aggregate rows.
 // Non-article pages are dropped: any title whose prefix before ":" is a name,
 // canonical name or alias of a non-content namespace on that wiki (Special:,
 // Wikipedia:, Portal:, File:, Category:, Help:, User:, Talk:, Template: and their
@@ -41,9 +44,9 @@ function exclusionRules(ed) {
   const redirects = JSON.parse(readFileSync(join(ROOT, "archive", "siteinfo", `${ed}.wikipedia-mainpage-redirects.json`), "utf8")).query.backlinks;
   for (const r of redirects) mainPages.add(norm(r.title));
   // Titles that are not pages: "wiki.phtml" is a legacy URL entry point, not an
-  // article (it shows in the French, Italian and Portuguese lists). Hand-checked
-  // against archive/checks/page-status/, where it is "missing" on every wiki. Other
-  // "missing" titles there are pages renamed or deleted since, and are kept.
+  // article (20 rows across the pt, de, ru, en, fr, ar, es and it lists). Hand-checked
+  // against archive/checks/page-status/. Other "missing" titles there are kept
+  // under the title reported (the archive does not say if renamed or deleted).
   const notPages = new Set(["wiki.phtml", "Wiki.phtml"]);
   return (article) => {
     if (article === "-") return "unknown title (-)";
@@ -124,6 +127,7 @@ for (const ed of EDITIONS) {
   const desk = existsSync(deskFile) ? JSON.parse(readFileSync(deskFile, "utf8")).files : {};
   const sorted = [...agg.entries()].sort((x, y) => y[1].views - x[1].views || x[0].localeCompare(y[0]));
   let rank = 0;
+  const rows = [];
   sorted.slice(0, TOP_N).forEach(([article, a], i) => {
     if (i === 0 || a.views !== sorted[i - 1][1].views) rank = i + 1;
     // Desktop share of the counted views: desktop views in the months the article
@@ -135,12 +139,22 @@ for (const ed of EDITIONS) {
       if (d > a.views) throw new Error(`${ed} ${article}: desktop views above total`);
       share = (d / a.views).toFixed(3);
     }
-    top.push([`${ed}.wikipedia`, rank, article, a.views, a.months, a.best, a.peak, share]);
+    rows.push([`${ed}.wikipedia`, rank, article, a.views, a.months, a.best, a.peak, share]);
   });
+  // suspected_automated: our heuristic on the published (3-decimal) desktop_share,
+  // against the edition median of the 100 rows, computed before any filtering.
+  const shares = rows.map((r) => r[7]).filter((v) => v !== "").map(Number).sort((x, y) => x - y);
+  if (shares.length !== rows.length) throw new Error(`${ed}: missing desktop_share`);
+  const n = shares.length;
+  const m = n % 2 ? shares[(n - 1) / 2] : (shares[n / 2 - 1] + shares[n / 2]) / 2;
+  for (const r of rows) {
+    const s = Number(r[7]);
+    top.push([...r, s <= m / 10 || 1 - s <= (1 - m) / 10]);
+  }
 }
 writeCsv(
   join(ROOT, "data", "top-100-2026.csv"),
-  ["edition", "rank", "article", "views", "months_in_top", "best_monthly_rank", "peak_month", "desktop_share"],
+  ["edition", "rank", "article", "views", "months_in_top", "best_monthly_rank", "peak_month", "desktop_share", "suspected_automated"],
   top,
 );
 

@@ -1,7 +1,7 @@
 {
   "name": "wikipedia-most-read-2026",
   "title": "Most-Read Wikipedia Articles, 2026 (January-October), Ten Language Editions",
-  "description": "The most-viewed articles on ten Wikipedia language editions (English, German, Spanish, French, Japanese, Russian, Italian, Portuguese, Chinese, Arabic) in January-October 2026: each edition's monthly top-1000 list from the Wikimedia Pageviews API (all access methods, human traffic only: agent=user), with non-article pages removed, and a 2026-to-date top 100 per edition made by summing each article's views over the months it was in the monthly top list. Source: Wikimedia Foundation, Pageviews API (CC0 1.0).",
+  "description": "The most-viewed articles on ten Wikipedia language editions (English, German, Spanish, French, Japanese, Russian, Italian, Portuguese, Chinese, Arabic) in January-October 2026: each edition's monthly top-1000 list from the Wikimedia Pageviews API (all access methods, agent=user: self-identified bots and detected automated traffic are excluded, but undetected automation may remain), with non-article pages removed, and a top 100 per edition ranked by summing each title's views over the January-October 2026 months it was in the monthly top-1000 list (months outside the lists are omitted, so these are incomplete period totals), with a suspected_automated flag from our own traffic-mix heuristic. Source: Wikimedia Foundation, Pageviews API (CC0 1.0).",
   "status": "structured",
   "licenses": [
     {
@@ -51,19 +51,20 @@
     {
       "path": "data/top-100-2026.csv",
       "name": "top-100-2026",
-      "title": "Top 100 articles per edition, 2026 to date (January-October)",
+      "title": "Top 100 by counted views, January-October 2026 (monthly top-1000 lists only)",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
         "fields": [
           { "name": "edition", "type": "string", "description": "Wikipedia edition, e.g. en.wikipedia." },
-          { "name": "rank", "type": "integer", "description": "Rank by views in this edition, January-October 2026. Equal views share a rank." },
+          { "name": "rank", "type": "integer", "description": "Rank by views (truncated January-October 2026 sum) in this edition. Equal views share a rank." },
           { "name": "article", "type": "string", "description": "Article title, underscores shown as spaces." },
           { "name": "views", "type": "integer", "description": "Sum of the article's monthly views (all access, agent=user) over the months in which it was in that month's top-1000 list. Months outside the list are not counted, so this undercounts articles that dropped out of some months' lists." },
           { "name": "months_in_top", "type": "integer", "description": "Number of months (of 10) in which the article was in the monthly top-1000 list, i.e. the months summed in views." },
           { "name": "best_monthly_rank", "type": "integer", "description": "The article's best monthly rank (see monthly-top rank)." },
           { "name": "peak_month", "type": "yearmonth", "description": "Month with the article's highest monthly views." },
-          { "name": "desktop_share", "type": "number", "description": "Desktop views (agent=user, from the per-article Pageviews API) in the months counted in views, divided by views; 0 to 1, 3 decimals. Calculated for this dataset. A share far from the edition's usual range (both very low and very high) can indicate automated traffic that Wikimedia's bot detection did not remove." }
+          { "name": "desktop_share", "type": "number", "description": "Desktop views (agent=user, from the per-article Pageviews API) in the months counted in views, divided by views; 0 to 1, 3 decimals. Calculated for this dataset. This measures access method, not physical device type. See suspected_automated." },
+          {"name":"suspected_automated","type":"boolean","description":"Our screening heuristic: true when desktop_share <= m/10 or 1-desktop_share <= (1-m)/10, where m is the median published desktop_share across this edition's 100 aggregate rows before filtering. Not a Wikimedia classification; false does not establish human traffic."}
         ],
         "primaryKey": ["edition", "article"]
       }
@@ -72,7 +73,7 @@
   "views": [
     {
       "name": "english-top-20",
-      "title": "English Wikipedia: 20 most-viewed articles, January-October 2026 (millions of views)",
+      "title": "English Wikipedia: top 20 by counted views, January-October 2026 (monthly top-1000 lists only)",
       "resources": ["top-100-2026"],
       "specType": "vega-lite",
       "spec": {
@@ -80,18 +81,21 @@
         "height": 460,
         "transform": [
           { "filter": "datum.edition == 'en.wikipedia' && datum.rank <= 20" },
-          { "calculate": "datum.views / 1000000", "as": "millions" }
+          { "calculate": "datum.views / 1000000", "as": "millions" },
+          { "calculate": "(datum.suspected_automated === true || datum.suspected_automated === 'true') ? 'Flagged (our heuristic)' : 'Not flagged'", "as": "traffic_flag" }
         ],
         "mark": "bar",
         "encoding": {
           "y": { "field": "article", "type": "nominal", "sort": { "field": "views", "order": "descending" }, "axis": { "title": null, "labelLimit": 260 } },
           "x": { "field": "millions", "type": "quantitative", "axis": { "title": "Views, millions (months in the monthly top 1000 only)" } },
+          "color": { "field": "traffic_flag", "type": "nominal", "title": "Suspected automated traffic", "scale": { "domain": ["Not flagged", "Flagged (our heuristic)"], "range": ["#4c78a8", "#bbbbbb"] } },
           "tooltip": [
             { "field": "rank", "type": "quantitative" },
             { "field": "article", "type": "nominal" },
             { "field": "views", "type": "quantitative", "format": "," },
             { "field": "months_in_top", "type": "quantitative" },
-            { "field": "desktop_share", "type": "quantitative", "format": ".1%" }
+            { "field": "desktop_share", "type": "quantitative", "format": ".1%" },
+            { "field": "traffic_flag", "type": "nominal", "title": "Suspected automated traffic" }
           ]
         }
       }

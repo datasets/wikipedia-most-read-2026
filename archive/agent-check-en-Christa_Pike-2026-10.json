@@ -1,0 +1,54 @@
+{
+ "user": {
+  "items": [
+   {
+    "project": "en.wikipedia",
+    "article": "Christa_Pike",
+    "granularity": "monthly",
+    "timestamp": "2026100100",
+    "access": "all-access",
+    "agent": "user",
+    "views": 10422446
+   }
+  ]
+ },
+ "all-agents": {
+  "items": [
+   {
+    "project": "en.wikipedia",
+    "article": "Christa_Pike",
+    "granularity": "monthly",
+    "timestamp": "2026100100",
+    "access": "all-access",
+    "agent": "all-agents",
+    "views": 11052678
+   }
+  ]
+ },
+ "automated": {
+  "items": [
+   {
+    "project": "en.wikipedia",
+    "article": "Christa_Pike",
+    "granularity": "monthly",
+    "timestamp": "2026100100",
+    "access": "all-access",
+    "agent": "automated",
+    "views": 192307
+   }
+  ]
+ },
+ "spider": {
+  "items": [
+   {
+    "project": "en.wikipedia",
+    "article": "Christa_Pike",
+    "granularity": "monthly",
+    "timestamp": "2026100100",
+    "access": "all-access",
+    "agent": "spider",
+    "views": 437925
+   }
+  ]
+ }
+}

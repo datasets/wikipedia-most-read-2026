@@ -1,7 +1,7 @@
 {
   "name": "wikipedia-most-read-2026",
-  "title": "Most-Read Wikipedia Articles, 2026 (January-October), Ten Language Editions",
-  "description": "The most-viewed articles on ten Wikipedia language editions (English, German, Spanish, French, Japanese, Russian, Italian, Portuguese, Chinese, Arabic) in January-October 2026: each edition's monthly top-1000 list from the Wikimedia Pageviews API (all access methods, agent=user: self-identified bots and detected automated traffic are excluded, but undetected automation may remain), with non-article pages removed, and a top 100 per edition ranked by summing each title's views over the January-October 2026 months it was in the monthly top-1000 list (months outside the lists are omitted, so these are incomplete period totals), with a suspected_automated flag from our own traffic-mix heuristic. Source: Wikimedia Foundation, Pageviews API (CC0 1.0).",
+  "title": "Most-Read Wikipedia Articles, January–October 2026",
+  "description": "Monthly most-viewed articles in ten Wikipedia language editions, plus period rankings based on appearances in the monthly top-1000 lists. Views outside those lists are omitted, so period totals are incomplete. Detected bots are excluded; undetected automation may remain.",
   "status": "structured",
   "licenses": [
     {

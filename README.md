@@ -1,3 +1,7 @@
+Monthly most-viewed articles in ten Wikipedia language editions, plus period rankings based on appearances in the monthly top-1000 lists. Views outside those lists are omitted, so period totals are incomplete. Detected bots are excluded; undetected automation may remain.
+
+## Coverage and sources
+
 What people read most on Wikipedia in January-October 2026, in ten language editions: English, German, Spanish, French, Japanese, Russian, Italian, Portuguese, Chinese and Arabic. For each edition and each month from January to October 2026 there is the list of the most-viewed articles (Wikimedia's monthly top 1000, with the main page, search and other non-article pages taken out), and a top 100 per edition ranked by the sum of each title's views in the January-October 2026 monthly top-1000 lists (months outside those lists are omitted, so these are incomplete period totals). Views are Wikimedia's agent=user counts for all access methods: self-identified bots and detected automated traffic are excluded, but undetected automation may remain.
 
 ## What stands out

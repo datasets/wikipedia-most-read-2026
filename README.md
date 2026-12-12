@@ -1,4 +1,4 @@
-'Deaths in 2026' and the FIFA World Cup were English Wikipedia's most-read articles this year, with about 40 million views each by October. The most-viewed articles each month in ten Wikipedia languages, January to October 2026, with a ranking for the year so far.
+Leaving aside pages with bot-like traffic, 'Deaths in 2026' and the FIFA World Cup were English Wikipedia's most-read articles this year, with about 40 million views each by October. The most-viewed articles each month in ten Wikipedia languages, January to October 2026, with a ranking for the year so far.
 
 ## Coverage and sources
 

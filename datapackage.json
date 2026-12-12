@@ -1,7 +1,7 @@
 {
   "name": "wikipedia-most-read-2026",
   "title": "Most-Read Wikipedia Articles of 2026",
-  "description": "'Deaths in 2026' and the FIFA World Cup were English Wikipedia's most-read articles this year, with about 40 million views each by October. The most-viewed articles each month in ten Wikipedia languages, January to October 2026, with a ranking for the year so far.",
+  "description": "Leaving aside pages with bot-like traffic, 'Deaths in 2026' and the FIFA World Cup were English Wikipedia's most-read articles this year, with about 40 million views each by October. The most-viewed articles each month in ten Wikipedia languages, January to October 2026, with a ranking for the year so far.",
   "status": "structured",
   "licenses": [
     {
@@ -73,7 +73,7 @@
   "views": [
     {
       "name": "english-top-20",
-      "title": "Deaths in 2026 and the World Cup were English Wikipedia's most-read articles this year",
+      "title": "Leaving aside bot-like traffic, Deaths in 2026 and the World Cup were English Wikipedia's most-read articles",
       "resources": [
         "top-100-2026"
       ],

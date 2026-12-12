@@ -1,7 +1,7 @@
 {
   "name": "wikipedia-most-read-2026",
-  "title": "Most-Read Wikipedia Articles, January–October 2026",
-  "description": "Monthly most-viewed articles in ten Wikipedia language editions, plus period rankings based on appearances in the monthly top-1000 lists. Views outside those lists are omitted, so period totals are incomplete. Detected bots are excluded; undetected automation may remain.",
+  "title": "Most-Read Wikipedia Articles of 2026",
+  "description": "'Deaths in 2026' and the FIFA World Cup were English Wikipedia's most-read articles this year, with about 40 million views each by October. The most-viewed articles each month in ten Wikipedia languages, January to October 2026, with a ranking for the year so far.",
   "status": "structured",
   "licenses": [
     {
@@ -73,32 +73,68 @@
   "views": [
     {
       "name": "english-top-20",
-      "title": "English Wikipedia: top 20 by counted views, January-October 2026 (monthly top-1000 lists only)",
-      "resources": ["top-100-2026"],
+      "title": "Deaths in 2026 and the World Cup were English Wikipedia's most-read articles this year",
+      "resources": [
+        "top-100-2026"
+      ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 460,
+        "height": 400,
         "transform": [
-          { "filter": "datum.edition == 'en.wikipedia' && datum.rank <= 20" },
-          { "calculate": "datum.views / 1000000", "as": "millions" },
-          { "calculate": "(datum.suspected_automated === true || datum.suspected_automated === 'true') ? 'Flagged (our heuristic)' : 'Not flagged'", "as": "traffic_flag" }
+          {
+            "filter": "datum.edition == 'en.wikipedia' && datum.rank <= 20 && !(datum.suspected_automated === true || datum.suspected_automated === 'true')"
+          },
+          {
+            "calculate": "datum.views / 1000000",
+            "as": "millions"
+          }
         ],
-        "mark": "bar",
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
         "encoding": {
-          "y": { "field": "article", "type": "nominal", "sort": { "field": "views", "order": "descending" }, "axis": { "title": null, "labelLimit": 260 } },
-          "x": { "field": "millions", "type": "quantitative", "axis": { "title": "Views, millions (months in the monthly top 1000 only)" } },
-          "color": { "field": "traffic_flag", "type": "nominal", "title": "Suspected automated traffic", "scale": { "domain": ["Not flagged", "Flagged (our heuristic)"], "range": ["#4c78a8", "#bbbbbb"] } },
+          "y": {
+            "field": "article",
+            "type": "nominal",
+            "sort": {
+              "field": "views",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "labelLimit": 260
+            }
+          },
+          "x": {
+            "field": "millions",
+            "type": "quantitative",
+            "axis": {
+              "title": "Views (millions)"
+            }
+          },
           "tooltip": [
-            { "field": "rank", "type": "quantitative" },
-            { "field": "article", "type": "nominal" },
-            { "field": "views", "type": "quantitative", "format": "," },
-            { "field": "months_in_top", "type": "quantitative" },
-            { "field": "desktop_share", "type": "quantitative", "format": ".1%" },
-            { "field": "traffic_flag", "type": "nominal", "title": "Suspected automated traffic" }
+            {
+              "field": "article",
+              "type": "nominal",
+              "title": "Article"
+            },
+            {
+              "field": "millions",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Views (millions)"
+            },
+            {
+              "field": "months_in_top",
+              "type": "quantitative",
+              "title": "Months in the top 1,000"
+            }
           ]
         }
-      }
+      },
+      "description": "Most-viewed English Wikipedia articles, January to October 2026, millions of views, leaving out four pages whose traffic looks automated."
     }
   ]
 }

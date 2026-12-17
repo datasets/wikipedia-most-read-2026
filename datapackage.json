@@ -1,7 +1,7 @@
 {
   "name": "wikipedia-most-read-2026",
   "title": "Most-Read Wikipedia Articles of 2026",
-  "description": "Leaving aside pages with bot-like traffic, 'Deaths in 2026' and the FIFA World Cup were English Wikipedia's most-read articles this year, with about 40 million views each by October. The most-viewed articles each month in ten Wikipedia languages, January to October 2026, with a ranking for the year so far.",
+  "description": "Leaving aside pages with an unusual traffic mix, 'Deaths in 2026' and the FIFA World Cup drew the most English Wikipedia views this year, about 40 million each by October. The most-viewed articles each month in ten Wikipedia languages, January to October 2026, with a ranking for the year so far.",
   "status": "structured",
   "licenses": [
     {
@@ -73,7 +73,7 @@
   "views": [
     {
       "name": "english-top-20",
-      "title": "Leaving aside bot-like traffic, Deaths in 2026 and the World Cup were English Wikipedia's most-read articles",
+      "title": "Leaving aside four pages with an unusual traffic mix, Deaths in 2026 and the World Cup drew the most English Wikipedia views this year",
       "resources": [
         "top-100-2026"
       ],
@@ -111,7 +111,7 @@
             "field": "millions",
             "type": "quantitative",
             "axis": {
-              "title": "Views (millions)"
+              "title": "Counted views in monthly top-1000 lists (millions)"
             }
           },
           "tooltip": [
@@ -124,7 +124,7 @@
               "field": "millions",
               "type": "quantitative",
               "format": ".1f",
-              "title": "Views (millions)"
+              "title": "Counted views in monthly top-1000 lists (millions)"
             },
             {
               "field": "months_in_top",
@@ -134,7 +134,7 @@
           ]
         }
       },
-      "description": "Most-viewed English Wikipedia articles, January to October 2026, millions of views, leaving out four pages whose traffic looks automated."
+      "description": "English Wikipedia's top 20 articles by counted views, January to October 2026, in millions: views summed from Wikimedia's monthly top-1000 lists, with months outside those lists omitted. Four of the top 20 are left out because the dataset's traffic-mix heuristic flags them as unusual; the rest are not verified human readership."
     }
   ]
 }

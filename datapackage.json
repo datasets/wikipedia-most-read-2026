@@ -111,7 +111,7 @@
             "field": "millions",
             "type": "quantitative",
             "axis": {
-              "title": "Counted views in monthly top-1000 lists (millions)"
+              "title": "Counted views (millions)"
             }
           },
           "tooltip": [
@@ -124,7 +124,7 @@
               "field": "millions",
               "type": "quantitative",
               "format": ".1f",
-              "title": "Counted views in monthly top-1000 lists (millions)"
+              "title": "Counted views (millions)"
             },
             {
               "field": "months_in_top",
